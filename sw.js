@@ -1,6 +1,6 @@
 /* Service worker ALMA: caché básica offline. Sube CACHE al cambiar archivos. */
 const CACHE = "alma-v1";
-const ASSETS = ["./", "index.html", "manifest.json", "icon.svg"];
+const ASSETS = ["./", "index.html", "manifest.json", "icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
