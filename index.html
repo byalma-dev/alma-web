@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALMA — Creaciones digitales con criterio propio</title>
+<meta name="description" content="Aplicaciones, juegos, utilidades web y contenido diseñado con precisión para aportar valor real y durar en el tiempo.">
+<meta name="theme-color" content="#0D0E11">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:title" content="ALMA — Creaciones digitales con criterio propio">
+<meta property="og:description" content="Aplicaciones, juegos, utilidades web y contenido diseñado con precisión para aportar valor real y durar en el tiempo.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ALMA — Creaciones digitales con criterio propio">
+<meta name="twitter:description" content="Aplicaciones, juegos, utilidades web y contenido by ALMA.">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Favicon SVG inline -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='20' y1='2' x2='20' y2='38' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23E86F3A'/%3E%3Cstop offset='1' stop-color='%236B6F7A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 36 20 12 32 36M13.5 28h13' fill='none' stroke='url(%23g)' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 2v6M17 5h6' stroke='%23E86F3A' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- Analytics: pega aquí el snippet de Cloudflare Web Analytics o GA4.
+     Los elementos clave ya llevan data-analytics para enlazar eventos. -->
+
+<style>
+:root{
+  --bg:#0D0E11; --surface:#16181D; --line:#252830;
+  --text:#F4F3EF; --muted:#9A9AA2;
+  --amber:#E86F3A; --sage:#3D7A68;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"Inter",system-ui,sans-serif;
+  --max:1120px; --pad:clamp(20px,5vw,40px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  font:400 1rem/1.65 var(--body); color:var(--text); background-color:var(--bg);
+  background-image:radial-gradient(ellipse 80% 420px at 50% -80px, rgba(232,111,58,.08), transparent 70%);
+  background-repeat:no-repeat; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3,.brand{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.08}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(13,14,17,.7);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.2rem;letter-spacing:.02em}
+.brand svg{width:30px;height:30px}
+nav{display:flex;gap:clamp(14px,3vw,30px)}
+nav a{font-size:.9rem;font-weight:500;color:var(--muted);padding:10px 2px;transition:color .2s}
+nav a:hover{color:var(--text)}
+
+/* Hero */
+.hero{padding:clamp(72px,14vw,150px) 0 clamp(64px,10vw,110px)}
+.tag{display:inline-block;font-size:.75rem;font-weight:500;letter-spacing:.14em;color:var(--amber);
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:28px}
+.hero h1{font-size:clamp(2.5rem,8.5vw,5.6rem);max-width:13ch;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero p{color:var(--muted);font-size:clamp(1.02rem,2.4vw,1.2rem);max-width:52ch;margin:26px 0 38px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:var(--bg);
+  font-weight:500;padding:14px 26px;border-radius:10px;min-height:48px;transition:transform .2s,filter .2s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Secciones */
+section{padding:clamp(48px,8vw,90px) 0}
+.sec-head{margin-bottom:36px;max-width:60ch}
+.sec-head h2{font-size:clamp(1.7rem,4.5vw,2.6rem)}
+.sec-head p{color:var(--muted);margin-top:12px}
+
+/* Tarjetas */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;
+  display:flex;flex-direction:column;gap:14px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:#3a3e49;transform:translateY(-3px)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h3{font-size:1.35rem}
+.by{color:var(--muted);font-size:.85rem}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.status.active{color:#6fb5a0}
+.status.active .dot{background:var(--sage);box-shadow:0 0 0 4px rgba(61,122,104,.25)}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.card a.link{color:var(--amber);font-weight:500;font-size:.92rem;padding:6px 0}
+.card a.link:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Manifiesto */
+.principles{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.principles article{border-top:1px solid var(--line);padding-top:22px}
+.principles span{font-family:var(--display);font-weight:600;color:var(--amber);font-size:.95rem}
+.principles h3{font-size:1.4rem;margin:10px 0}
+.principles p{color:var(--muted);font-size:.97rem;max-width:36ch}
+
+/* Footer */
+footer{border-top:1px solid var(--line);margin-top:40px;padding:48px 0 calc(40px + env(safe-area-inset-bottom))}
+.foot{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mail a{font-weight:500;border-bottom:1px solid var(--line);padding:6px 0}
+.mail a:hover{border-color:var(--amber)}
+.copy{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;
+  font:500 .85rem var(--body);padding:10px 16px;min-height:44px;cursor:pointer;transition:border-color .2s}
+.copy:hover{border-color:var(--amber)}
+.sign{color:var(--muted);font-size:.85rem}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+  background:var(--surface);border:1px solid var(--sage);color:var(--text);font-size:.9rem;
+  padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:420px){.brand span{font-size:1.1rem}nav a{font-size:.82rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="ALMA, inicio" data-analytics="logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="almaG" x1="20" y1="2" x2="20" y2="38" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#E86F3A"/><stop offset="1" stop-color="#6B6F7A"/>
+          </linearGradient>
+        </defs>
+        <!-- Isotipo: letra A + chispa ascendente -->
+        <path d="M8 36 20 12 32 36M13.5 28h13" fill="none" stroke="url(#almaG)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 2v6M17 5h6" stroke="#E86F3A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span>ALMA</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#ecosistema" data-analytics="nav-ecosistema">Ecosistema</a>
+      <a href="#manifiesto" data-analytics="nav-manifiesto">Manifiesto</a>
+      <a href="#contacto" data-analytics="nav-contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <span class="tag">ECOSISTEMA DIGITAL • BY ALMA</span>
+      <h1>Creaciones digitales con criterio propio.</h1>
+      <p>Aplicaciones, juegos, utilidades web y contenido diseñado con precisión para aportar valor real y durar en el tiempo.</p>
+      <a class="btn" href="https://youtube.com/@focobyalma" target="_blank" rel="noopener" data-analytics="cta-foco-youtube">Explorar Foco en YouTube →</a>
+    </div>
+  </div>
+
+  <section id="ecosistema">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Arquitectura modular</h2>
+        <p>Cada proyecto es independiente y comparte el mismo criterio de diseño.</p>
+      </div>
+      <!-- Las tarjetas se generan desde PROJECTS_DATA (ver script) -->
+      <div class="grid" id="projects" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="manifiesto">
+    <div class="wrap">
+      <div class="sec-head"><h2>Principios de ALMA</h2></div>
+      <div class="principles">
+        <article><span>01.</span><h3>Claridad sobre ruido</h3><p>Decimos lo necesario y lo decimos directo. Sin relleno, sin adornos que no sirvan.</p></article>
+        <article><span>02.</span><h3>Utilidad real</h3><p>Cada creación resuelve algo concreto para quien la usa, en el momento en que la necesita.</p></article>
+        <article><span>03.</span><h3>Diseño que perdura</h3><p>Construimos con precisión y sobriedad para que lo hecho hoy siga funcionando mañana.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <div class="wrap foot">
+    <div class="mail">
+      <a href="mailto:byalma.digital.oficial@gmail.com" data-analytics="email-link">byalma.digital.oficial@gmail.com</a>
+      <button class="copy" type="button" id="copyBtn" data-analytics="email-copy">Copiar correo</button>
+    </div>
+    <p class="sign">© 2026 by ALMA</p>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite">Correo copiado</div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   PROYECTOS — edita este objeto para añadir o actualizar hijos.
+   status: "active" | "dev"
+   Futuro: cargar desde proyectos.json con loadProjects().
+   ============================================================ */
+const PROJECTS_DATA = [
+  {
+    id: "foco", name: "Foco", status: "active",
+    description: "Canal de YouTube Shorts con ideas directas, tecnología y desarrollo, sin relleno.",
+    url: "https://youtube.com/@focobyalma", cta: "Ver canal"
+  },
+  {
+    id: "apps", name: "Aplicaciones & APK", status: "dev",
+    description: "Herramientas prácticas para Android, ligeras y funcionales."
+  },
+  {
+    id: "juegos", name: "Juegos", status: "dev",
+    description: "Experiencias interactivas y títulos móviles con mecánicas directas."
+  },
+  {
+    id: "utilidades", name: "Utilidades Web", status: "dev",
+    description: "Micro-herramientas accesibles desde cualquier navegador."
+  }
+];
+
+const STATUS_LABEL = { active: "Activo", dev: "En desarrollo" };
+
+/* Futuro: sustituir PROJECTS_DATA por datos remotos.
+async function loadProjects(){
+  try{
+    const r = await fetch("proyectos.json", {cache:"no-cache"});
+    if(r.ok) return await r.json();
+  }catch(e){}
+  return PROJECTS_DATA;
+} */
+
+/* Futuro: novedades de Foco. El RSS de YouTube no admite CORS desde el navegador;
+   usa un Cloudflare Worker o la YouTube Data API como intermediario.
+async function loadFocoNews(){ ... } */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderProjects(list){
+  const grid = document.getElementById("projects");
+  grid.innerHTML = list.map(p => `
+    <article class="card" data-project="${esc(p.id)}">
+      <div class="card-top">
+        <h3>${esc(p.name)}</h3>
+        <span class="status ${p.status === "active" ? "active" : ""}"><i class="dot"></i>${STATUS_LABEL[p.status] || ""}</span>
+      </div>
+      <span class="by">by ALMA</span>
+      <p>${esc(p.description)}</p>
+      ${p.url ? `<a class="link" href="${esc(p.url)}" target="_blank" rel="noopener" data-analytics="project-${esc(p.id)}">${esc(p.cta || "Abrir")} →</a>` : ""}
+    </article>`).join("");
+}
+
+/* Copiar correo + toast */
+const toast = document.getElementById("toast");
+let toastTimer;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+async function copyEmail(){
+  const email = "byalma.digital.oficial@gmail.com";
+  try{
+    await navigator.clipboard.writeText(email);
+  }catch(e){
+    const t = document.createElement("textarea");
+    t.value = email; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    try{ document.execCommand("copy"); }catch(_){}
+    t.remove();
+  }
+  showToast("Correo copiado");
+}
+
+renderProjects(PROJECTS_DATA);
+document.getElementById("copyBtn").addEventListener("click", copyEmail);
+
+/* Service worker (requiere sw.js en la raíz y HTTPS) */
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+</body>
+  </html>
+  
