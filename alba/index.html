@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D0E11">
+<title>Alba by ALMA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0E11;--s:#16181D;--l:#252830;--t:#F4F3EF;--m:#9A9AA2;--a:#E86F3A;--e:cubic-bezier(.22,1,.36,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:radial-gradient(80vmax 50vmax at 50% -15%,#e86f3a1f,transparent 70%),var(--bg);color:var(--t);font:400 16px/1.5 Inter,system-ui,sans-serif;min-height:100vh;padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+main{max-width:1040px;margin:auto}
+h1,.n{font-family:"Space Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.between{justify-content:space-between}
+button,input{font:inherit;color:var(--t);background:var(--s);border:1px solid var(--l);border-radius:10px;padding:8px 14px;transition:transform .3s var(--e),border-color .3s,background .3s}
+button{cursor:pointer}button:hover{border-color:var(--a)}button:active{transform:scale(.95)}
+button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--bg)}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+nav{margin:20px 0}
+.view{animation:in .5s var(--e)}@keyframes in{from{opacity:0;transform:translateY(12px) scale(.99)}}
+.stage{perspective:1100px}
+.panel{background:radial-gradient(500px circle at var(--x,30%) var(--y,20%),#e86f3a22,transparent 70%),var(--s);border:1px solid var(--l);border-radius:28px;padding:36px 20px;text-align:center;box-shadow:0 40px 70px -35px #000;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--e)}
+.face{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:center;transform-style:preserve-3d;margin-bottom:24px}
+.dial{width:min(280px,70vw);aspect-ratio:1;border-radius:50%;position:relative;background:repeating-conic-gradient(from -.5deg,#9a9aa2aa 0 1deg,transparent 1deg 30deg),var(--bg);box-shadow:0 30px 50px -20px #000;transform:translateZ(40px)}
+.dial::before{content:"";position:absolute;inset:7%;border-radius:50%;background:var(--bg)}
+.dial i{position:absolute;left:50%;bottom:50%;translate:-50% 0;transform-origin:50% 100%;border-radius:4px;background:var(--t)}
+#hh{width:7px;height:25%}#hm{width:4px;height:36%}#hs{width:2px;height:41%;background:var(--a);box-shadow:0 0 12px var(--a)}
+.dial b{position:absolute;inset:0;margin:auto;width:14px;height:14px;border-radius:50%;background:var(--a)}
+.big{font-size:clamp(3.2rem,13vw,7rem);line-height:1.05;letter-spacing:-.03em;transform:translateZ(25px)}
+.big small{font-size:.35em;color:var(--a);margin-left:.2em}
+.m{color:var(--m);font-size:.9rem}
+#status{margin-top:8px}#status::before{content:"●  ";color:var(--m)}#status.ok::before{color:var(--a)}
+#list{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin-top:16px}
+.card{background:var(--s);border:1px solid var(--l);border-radius:16px;padding:16px;transition:transform .4s var(--e),border-color .4s,box-shadow .4s}
+.card.day{border-color:#e86f3a77}
+.card:hover{transform:perspective(600px) rotateX(3deg) translateY(-4px);box-shadow:0 22px 35px -22px var(--a)}
+.card .n{font-size:2.4rem}
+.strip{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin-top:10px}
+.strip s{height:8px;border-radius:2px;background:var(--l)}.strip s.w{background:#e86f3a66}.strip s.c{background:var(--t)}
+#q{width:100%;margin-top:4px}#res{justify-content:flex-start;margin-top:10px}
+input[type=range]{padding:0;width:min(100%,420px);accent-color:var(--a);background:none;border:0}
+input[type=number]{width:90px}
+ol{max-height:200px;overflow:auto;list-style-position:inside;margin-top:16px}
+footer{font:italic 1.25rem "Instrument Serif",Georgia,serif;color:var(--m);text-align:center;margin-top:36px}
+footer em{color:var(--a)}
+.ring .panel{animation:ring .7s alternate infinite}@keyframes ring{to{box-shadow:0 0 70px var(--a);border-color:var(--a)}}
+.zen nav,.zen header,.zen footer,.zen .extra{display:none}.zen{display:grid;align-content:center}
+#exit{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;opacity:.5;display:none}.zen #exit{display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.panel,.card:hover{transform:none}.ring .panel{border:3px solid var(--a)}}
+
+/* Alba v2 */
+body{padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}
+header{padding-bottom:20px;border-bottom:1px solid var(--l)}
+h1{font-size:1.9rem;letter-spacing:-.04em;line-height:1}h1::after{content:".";color:var(--a)}
+h1 span{display:block;font:500 .65rem Inter,sans-serif;letter-spacing:.2em;margin-top:6px}
+header button{font-size:.85rem;border-radius:99px;background:none}
+nav.row{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:520px;margin:28px auto 36px;padding:5px;background:var(--s);border:1px solid var(--l);border-radius:99px}
+nav button{border:0;background:none;border-radius:99px;padding:10px 2px;font-size:clamp(.75rem,3.3vw,.92rem);color:var(--m)}
+.view{animation:none}
+.panel{padding:clamp(32px,7vw,72px) clamp(16px,5vw,48px);border-radius:32px;box-shadow:inset 0 1px #f4f3ef12,0 50px 80px -40px #000}
+.face{gap:clamp(32px,6vw,64px);margin-bottom:40px}
+#digital{transform-style:preserve-3d}
+#place{text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;margin-bottom:12px}
+.big{font-size:clamp(4.4rem,19vw,9.5rem);font-weight:600;line-height:.95;letter-spacing:-.055em;text-shadow:0 18px 40px #000}
+.face:has(.dial:not([hidden])) .big{font-size:clamp(4.4rem,17vw,7rem)}
+#time{display:flex;justify-content:center;align-items:flex-start}
+.dg{display:inline-block;width:.62em;text-align:center}.sep{color:var(--a);width:.3em;text-align:center}
+.side{display:flex;flex-direction:column;align-items:flex-start;margin-left:14px;padding-top:.06em;font-size:clamp(1.3rem,4.5vw,2.2rem);letter-spacing:0;color:var(--a);line-height:1.1}
+.side i{font:500 .75rem Inter,sans-serif;color:var(--m);white-space:nowrap}
+.bar{height:3px;background:var(--l);border-radius:9px;margin:22px auto 18px;max-width:440px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--a);transform-origin:0 50%;transform:scaleX(0)}
+#date{font-size:1.05rem}#date::first-letter{text-transform:uppercase}
+#zone{display:inline-block;margin-top:12px;padding:5px 14px;border:1px solid var(--l);border-radius:99px;font-size:.75rem;color:var(--m)}
+#modes{gap:6px;margin-bottom:28px}#modes button{font-size:.82rem;border-radius:99px;padding:7px 16px}
+#status{font-size:.8rem;margin:0 0 14px}
+#q{padding:14px 20px;border-radius:99px}#shift{margin:8px 0}
+#list{gap:18px;margin-top:28px}.card{padding:22px;border-radius:22px}.card .n{font-size:3.2rem;letter-spacing:-.04em;margin:14px 0 4px}
+#chrono .big,#tt{margin-bottom:32px}#presets{margin-bottom:24px!important}
+footer{margin-top:56px;padding-top:28px;border-top:1px solid var(--l);font-size:1.35rem}
+@media(max-width:480px){header{justify-content:center;text-align:center}.side{margin-left:8px}}
+.card{transition:translate .4s var(--e),border-color .4s,box-shadow .4s}.card:hover{transform:none;translate:0 -5px}
+@media(prefers-reduced-motion:reduce){.card:hover{translate:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="row between"><h1>Alba <span class="m">by ALMA</span></h1>
+<div class="row"><button id="fmt"></button><button id="zen">Pantalla limpia</button></div></header>
+<nav class="row" id="nav"><button data-v="clock">Reloj</button><button data-v="world">Mundial</button><button data-v="chrono">Cronómetro</button><button data-v="timer">Enfoque</button></nav>
+
+<section class="view stage" id="clock"><div class="panel">
+<div class="face"><div class="dial" id="dial" aria-hidden="true"><i id="hh"></i><i id="hm"></i><i id="hs"></i><b></b></div>
+<div id="digital"><p class="m" id="place"></p><div class="n big" id="time" role="timer"><span class="dg"></span><span class="dg"></span><span class="sep">:</span><span class="dg"></span><span class="dg"></span><span class="side"><span id="sec"></span><i id="ampm"></i></span></div><div class="bar" aria-hidden="true"><b id="prog"></b></div><p id="date"></p><span id="zone"></span></div></div>
+<div class="row extra" id="modes"><button data-m="digital">Digital</button><button data-m="analog">Analógico</button><button data-m="hybrid">Híbrido</button></div>
+<p class="m extra" id="status" role="status"></p><button class="extra" id="sync">Sincronizar</button>
+</div></section>
+
+<section class="view" id="world">
+<input id="q" type="search" placeholder="Buscar ciudad, país o UTC+2" aria-label="Buscar">
+<div class="row" id="res"></div>
+<p style="margin-top:14px;text-align:center"><label for="shift">Comparar franjas: <b id="sl"></b></label></p>
+<div class="row"><input id="shift" type="range" min="-12" max="24" value="0"><button id="nowb">Ahora</button></div>
+<p class="m" style="text-align:center">Ámbar: horas activas (8 a 18). Crema: hora mostrada.</p>
+<div id="list"></div></section>
+
+<section class="view stage" id="chrono"><div class="panel">
+<div class="n big" id="ct">00:00.00</div>
+<div class="row"><button id="cgo">Iniciar</button><button id="lap">Vuelta</button><button id="creset">Reiniciar</button></div>
+<ol id="laps" class="n"></ol></div></section>
+
+<section class="view stage" id="timer"><div class="panel">
+<div class="n big" id="tt" role="timer"></div>
+<div class="row extra" id="presets" style="margin-bottom:12px"><button data-min="25">25 min</button><button data-min="45">45 min</button><button data-min="60">60 min</button><input id="custom" type="number" min="1" max="600" placeholder="Min" aria-label="Minutos"></div>
+<div class="row"><button id="tgo">Iniciar</button><button id="treset">Reiniciar</button><label class="m extra"><input id="snd" type="checkbox"> Sonido</label></div>
+</div></section>
+<footer>Alba, el pulso del tiempo en el ecosistema <em>ALMA</em></footer>
+</main>
+<button id="exit">Salir</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),all=s=>document.querySelectorAll(s);
+const DATA='America/Bogota|Bogotá|Colombia;America/Mexico_City|Ciudad de México|México;America/New_York|Nueva York|Estados Unidos;America/Los_Angeles|Los Ángeles|Estados Unidos;America/Puerto_Rico|San Juan|Puerto Rico;America/Caracas|Caracas|Venezuela;America/Lima|Lima|Perú;America/Santiago|Santiago|Chile;America/Argentina/Buenos_Aires|Buenos Aires|Argentina;America/Sao_Paulo|São Paulo|Brasil;Europe/London|Londres|Reino Unido;Europe/Madrid|Madrid|España;Europe/Paris|París|Francia;Europe/Berlin|Berlín|Alemania;Africa/Cairo|El Cairo|Egipto;Asia/Dubai|Dubái|Emiratos Árabes;Asia/Kolkata|Nueva Delhi|India;Asia/Shanghai|Shanghái|China;Asia/Tokyo|Tokio|Japón;Australia/Sydney|Sídney|Australia';
+const C={};DATA.split(';').forEach(r=>{const[z,n,p]=r.split('|');C[z]={n,p}});
+const local=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+let P={zones:['America/New_York','Europe/Madrid','Asia/Tokyo'],h12:false,mode:'hybrid',view:'clock',snd:true,min:25};
+try{Object.assign(P,JSON.parse(localStorage.getItem('alba'))||{})}catch{}
+const save=()=>{try{localStorage.setItem('alba',JSON.stringify(P))}catch{}};
+
+/* Sincronización: base de internet + reloj monótono */
+let base=Date.now(),mark=performance.now(),off={},run=0;
+const now=()=>base+performance.now()-mark;
+const APIS=[['TimeAPI',z=>'https://timeapi.io/api/time/current/zone?timeZone='+encodeURIComponent(z),'dateTime'],['WorldTimeAPI',z=>'https://worldtimeapi.org/api/timezone/'+z,'datetime']];
+async function ask(z){
+ for(const[name,url,key]of APIS){
+  const c=new AbortController(),k=setTimeout(()=>c.abort(),4000),t0=performance.now();
+  try{const r=await fetch(url(z),{signal:c.signal,cache:'no-store'});if(!r.ok)continue;
+   const w=Date.parse((await r.json())[key].slice(0,23)+'Z'),at=performance.now();
+   if(Number.isFinite(w))return{w:w+(at-t0)/2,at,ms:Math.ceil((at-t0)/2),name};
+  }catch{}finally{clearTimeout(k)}
+ }
+}
+function status(t,ok){$('status').textContent=t;$('status').className='m extra'+(ok?' ok':'')}
+async function zoneSync(z){const r=await ask(z);if(r){off[z]=Math.round((r.w-(base+r.at-mark))/9e5)*9e5;cards()}return !!r}
+async function sync(){
+ const id=++run;status('Sincronizando…');
+ const r=await ask('Etc/UTC');if(id!==run)return;
+ off={};base=r?r.w:Date.now();mark=r?r.at:performance.now();
+ if(!r)return status('Sin red: usando la hora del dispositivo');
+ const zs=[...new Set([local,...P.zones])],n=(await Promise.all(zs.map(zoneSync))).filter(Boolean).length;
+ if(id===run)status(`${r.name}, ±${r.ms} ms, ${n} de ${zs.length} zonas verificadas en línea`,true);
+}
+
+/* Formato */
+const F={},fmt=(k,o)=>F[k]||(F[k]=new Intl.DateTimeFormat('es',o));
+function wall(z,t=now()){
+ if(z in off)return new Date(t+off[z]);
+ const p={};fmt(z,{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(t).forEach(x=>p[x.type]=+x.value);
+ return new Date(Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second,Math.floor(t%1000)));
+}
+const pad=n=>String(n).padStart(2,'0');
+const hm=d=>{const h=d.getUTCHours();return(P.h12?h%12||12:pad(h))+':'+pad(d.getUTCMinutes())};
+const ap=d=>P.h12?(d.getUTCHours()<12?' a. m.':' p. m.'):'';
+const set=(e,v)=>{if(e._v!==v)e.innerHTML=e._v=v};
+const utc=z=>Math.round((wall(z)-now())/9e5)/4;
+const utcs=z=>{const o=utc(z);return'UTC'+(o<0?'-':'+')+Math.floor(Math.abs(o))+(o%1?':'+pad(Math.abs(o%1)*60):'')};
+
+/* Mundial */
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s/g,'');
+function search(){
+ const q=plain($('q').value);
+ const hit=Object.keys(C).filter(z=>!P.zones.includes(z)&&q&&plain(C[z].n+'|'+C[z].p+'|'+utcs(z)).includes(q)).slice(0,8);
+ $('res').innerHTML=hit.map(z=>`<button data-z="${z}">+ ${C[z].n} (${utcs(z)})</button>`).join('')||(q?'<span class="m">Sin resultados nuevos</span>':'');
+}
+function cards(){
+ const s=+$('shift').value,t=now()+s*36e5,me=wall(local,t);
+ $('sl').textContent=s?(s>0?'+':'')+s+' h':'ahora';
+ set($('list'),P.zones.filter(z=>C[z]).map(z=>{
+  const d=wall(z,t),h=d.getUTCHours(),day=h>=6&&h<18,df=(d-me)/36e5;
+  return `<article class="card${day?' day':''}"><div class="row between"><b>${day?'☀':'☾'} ${C[z].n}</b><button data-x="${z}" aria-label="Quitar ${C[z].n}">✕</button></div>
+<div class="n">${hm(d)}<small class="m">${ap(d)}</small></div><p class="m">${C[z].p}, ${utcs(z)}, ${fmt('w',{timeZone:'UTC',weekday:'short'}).format(d)}, ${Math.round(df*4)/4>0?'+':''}${Math.round(df*4)/4||0} h vs. tú</p>
+<div class="strip" aria-hidden="true">${Array.from({length:24},(_,i)=>`<s class="${i===h?'c':i>=8&&i<18?'w':''}"></s>`).join('')}</div></article>`}).join('')||'<p class="m">Busca una ciudad para añadirla.</p>');
+}
+$('q').oninput=search;$('shift').oninput=cards;$('nowb').onclick=()=>{$('shift').value=0;cards()};
+$('res').onclick=e=>{const z=e.target.dataset.z;if(z){P.zones.push(z);save();$('q').value='';search();cards();if(G)gsap.from('#list .card:last-child',{opacity:0,scale:.9,y:20,duration:.6,ease:'back.out(1.6)',clearProps:'all'});zoneSync(z)}};
+$('list').onclick=e=>{const z=e.target.dataset.x;if(z){P.zones=P.zones.filter(x=>x!==z);save();cards()}};
+
+/* Cronómetro */
+let cs=0,ca=0,laps=0;
+const el=()=>ca+(cs?Date.now()-cs:0);
+const dur=ms=>(ms>=36e5?Math.floor(ms/36e5)+':':'')+pad(Math.floor(ms/6e4)%60)+':'+pad(Math.floor(ms/1000)%60)+'.'+pad(Math.floor(ms/10)%100);
+$('cgo').onclick=()=>{if(cs){ca=el();cs=0}else cs=Date.now();$('cgo').textContent=cs?'Pausar':'Continuar'};
+$('lap').onclick=()=>{if(cs){$('laps').insertAdjacentHTML('afterbegin',`<li value="${++laps}">${dur(el())}</li>`)}};
+$('creset').onclick=()=>{cs=ca=laps=0;$('laps').innerHTML='';$('cgo').textContent='Iniciar'};
+
+/* Temporizador */
+let left=P.min*6e4,end=0,ac;
+function beep(){if(!P.snd||!ac)return;[0,.3,.6].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.25);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.25)})}
+function reset(){end=0;left=P.min*6e4;$('tgo').textContent='Iniciar';document.body.classList.remove('ring')}
+$('tgo').onclick=()=>{
+ try{ac=ac||new AudioContext();ac.resume()}catch{}
+ document.body.classList.remove('ring');
+ if(end){left=end-Date.now();end=0}else{if(left<=0)left=P.min*6e4;end=Date.now()+left}
+ $('tgo').textContent=end?'Pausar':'Continuar';
+};
+$('treset').onclick=reset;
+const pick=m=>{if(m>=1&&m<=600){P.min=m;save();reset()}};
+$('presets').onclick=e=>pick(+e.target.dataset.min);$('custom').onchange=e=>pick(Math.floor(+e.target.value));
+$('snd').checked=P.snd;$('snd').onchange=e=>{P.snd=e.target.checked;save()};
+function tick(){ /* sigue activo aunque la pestaña esté en segundo plano */
+ if(end&&Date.now()>=end){end=0;left=0;$('tgo').textContent='Iniciar';document.body.classList.add('ring');show('timer');beep()}
+}
+
+/* Interfaz */
+function show(v){const moved=P.view!==v;P.view=v;save();all('.view').forEach(s=>s.hidden=s.id!==v);all('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(G&&moved)gsap.fromTo('#'+v,{opacity:0,y:24},{opacity:1,y:0,duration:.6,ease:'power3.out',clearProps:'all'})}
+function prefs(){
+ $('dial').hidden=P.mode==='digital';$('digital').hidden=P.mode==='analog';
+ all('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===P.mode));
+ $('fmt').textContent=P.h12?'Cambiar a 24 h':'Cambiar a 12 h';
+}
+$('nav').onclick=e=>{const v=e.target.dataset.v;if(v)show(v)};
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m){P.mode=m;save();prefs()}};
+$('fmt').onclick=()=>{P.h12=!P.h12;save();prefs();cards()};
+$('sync').onclick=sync;
+let lock;
+async function zen(on){
+ document.body.classList.toggle('zen',on);
+ try{if(on){await document.documentElement.requestFullscreen?.()}else if(document.fullscreenElement)await document.exitFullscreen()}catch{}
+ try{if(on)lock=await navigator.wakeLock?.request('screen');else await lock?.release()}catch{}
+}
+$('zen').onclick=()=>zen(true);$('exit').onclick=()=>zen(false);
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)zen(false)};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const G=!!window.gsap&&!calm.matches;
+all('.panel').forEach(p=>{
+ p.onpointermove=e=>{if(calm.matches||e.pointerType!=='mouse')return;const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,s=p.style;s.setProperty('--x',x*100+'%');s.setProperty('--y',y*100+'%');s.setProperty('--ry',(x-.5)*6+'deg');s.setProperty('--rx',(.5-y)*6+'deg')};
+ p.onpointerleave=()=>{p.style.setProperty('--rx','0deg');p.style.setProperty('--ry','0deg')};
+});
+function loop(){
+ const d=wall(local),s=d.getUTCSeconds()+(calm.matches?0:d.getUTCMilliseconds()/1000),m=d.getUTCMinutes()+s/60;
+ $('hs').style.rotate=s*6+'deg';$('hm').style.rotate=m*6+'deg';$('hh').style.rotate=(d.getUTCHours()%12+m/60)*30+'deg';
+ const digits=hm(d).replace(':','').padStart(4,' ');
+ all('.dg').forEach((el,i)=>{const v=digits[i].trim();if(el._v!==v){const first=el._v===undefined;el._v=el.textContent=v;el.hidden=!v;if(G&&!first)gsap.fromTo(el,{yPercent:35,opacity:0},{yPercent:0,opacity:1,duration:.55,ease:'power3.out',overwrite:true})}});
+ set($('sec'),pad(d.getUTCSeconds()));set($('ampm'),ap(d).trim());
+ $('prog').style.transform=`scaleX(${s/60})`;
+ set($('zone'),local.replace(/_/g,' ')+' · '+utcs(local));
+ set($('date'),fmt('d',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d));
+ set($('ct'),dur(el()));
+ const l=Math.ceil(Math.max(0,end?end-Date.now():left)/1000);
+ set($('tt'),(l>=3600?Math.floor(l/3600)+':':'')+pad(Math.floor(l/60)%60)+':'+pad(l%60));
+ requestAnimationFrame(loop);
+}
+$('place').textContent='Tu hora en '+(C[local]?.n||local.split('/').pop().replace(/_/g,' '));
+show(P.view);prefs();cards();loop();sync();
+if(G){gsap.timeline({defaults:{ease:'power4.out',duration:.9,clearProps:'opacity,transform'}})
+ .from('header',{y:-24,opacity:0})
+ .from('#nav',{y:16,opacity:0},'-=.65')
+ .from('.view:not([hidden])',{y:48,opacity:0,scale:.97},'-=.65')
+ .from('footer',{opacity:0},'-=.4');
+ $('nav').addEventListener('click',()=>{if(P.view==='world')gsap.fromTo('#list .card',{opacity:0,y:24},{opacity:1,y:0,stagger:.07,duration:.5,clearProps:'all'})})}
+setInterval(tick,250);setInterval(cards,1000);setInterval(sync,6e5);
+document.onvisibilitychange=()=>{if(!document.hidden){sync();if(document.body.classList.contains('zen'))navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{})}};
+</script>
+</body>
+</html>
