@@ -82,6 +82,12 @@ footer{margin-top:56px;padding-top:28px;border-top:1px solid var(--l);font-size:
 @media(max-width:480px){header{justify-content:center;text-align:center}.side{margin-left:8px}}
 .card{transition:translate .4s var(--e),border-color .4s,box-shadow .4s}.card:hover{transform:none;translate:0 -5px}
 @media(prefers-reduced-motion:reduce){.card:hover{translate:none}}
+/* Zoom de la hora */
+.big#time,.face:has(.dial:not([hidden])) .big#time{font-size:min(calc(clamp(4.4rem,17vw,9.5rem)*var(--z,1)),calc((min(100vw,1040px) - 90px)/2.9),60vh)}
+.zen main{max-width:none;width:100%}.zen .big#time,.zen .face:has(.dial:not([hidden])) .big#time{font-size:min(calc(clamp(4.4rem,17vw,9.5rem)*var(--z,1)),calc((100vw - 90px)/2.9),60vh)}
+.zoomed #time{flex-wrap:wrap}.zoomed .side{flex-basis:100%;flex-direction:row;justify-content:center;align-items:baseline;gap:10px;margin:8px 0 0}
+.dial{width:min(calc(min(280px,70vw)*var(--z,1)),100%,70vh)}
+#zoom{margin-bottom:20px;gap:8px}#zoom button{border-radius:99px;min-width:48px;min-height:44px}#zoom button:disabled{opacity:.35;cursor:default}
 </style>
 </head>
 <body>
@@ -93,6 +99,7 @@ footer{margin-top:56px;padding-top:28px;border-top:1px solid var(--l);font-size:
 <section class="view stage" id="clock"><div class="panel">
 <div class="face"><div class="dial" id="dial" aria-hidden="true"><i id="hh"></i><i id="hm"></i><i id="hs"></i><b></b></div>
 <div id="digital"><p class="m" id="place"></p><div class="n big" id="time" role="timer"><span class="dg"></span><span class="dg"></span><span class="sep">:</span><span class="dg"></span><span class="dg"></span><span class="side"><span id="sec"></span><i id="ampm"></i></span></div><div class="bar" aria-hidden="true"><b id="prog"></b></div><p id="date"></p><span id="zone"></span></div></div>
+<div class="row" id="zoom"><button id="zout" aria-label="Reducir la hora">A−</button><span class="m" id="zv" aria-live="polite"></span><button id="zin" aria-label="Agrandar la hora">A+</button></div>
 <div class="row extra" id="modes"><button data-m="digital">Digital</button><button data-m="analog">Analógico</button><button data-m="hybrid">Híbrido</button></div>
 <p class="m extra" id="status" role="status"></p><button class="extra" id="sync">Sincronizar</button>
 </div></section>
@@ -237,6 +244,16 @@ all('.panel').forEach(p=>{
  p.onpointermove=e=>{if(calm.matches||e.pointerType!=='mouse')return;const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,s=p.style;s.setProperty('--x',x*100+'%');s.setProperty('--y',y*100+'%');s.setProperty('--ry',(x-.5)*6+'deg');s.setProperty('--rx',(.5-y)*6+'deg')};
  p.onpointerleave=()=>{p.style.setProperty('--rx','0deg');p.style.setProperty('--ry','0deg')};
 });
+/* Zoom: de 100 % a 220 %, sin pasar del ancho disponible */
+const size=()=>parseFloat(getComputedStyle($('time')).fontSize)+($('dial').hidden?0:$('dial').offsetWidth);
+function zoom(z){
+ P.zoom=Math.min(2.2,Math.max(1,Math.round(z*10)/10));
+ document.body.style.setProperty('--z',P.zoom);document.body.classList.toggle('zoomed',P.zoom>1);
+ $('zv').textContent=Math.round(P.zoom*100)+' %';$('zout').disabled=P.zoom<=1;$('zin').disabled=P.zoom>=2.2;save();
+}
+$('zin').onclick=()=>{const z=P.zoom,a=size();zoom(z+.2);if(size()<=a+1){zoom(z);$('zin').disabled=true;$('zv').textContent+=' (máx.)'}};
+$('zout').onclick=()=>zoom(P.zoom-.2);
+zoom(P.zoom||1);
 function loop(){
  const d=wall(local),s=d.getUTCSeconds()+(calm.matches?0:d.getUTCMilliseconds()/1000),m=d.getUTCMinutes()+s/60;
  $('hs').style.rotate=s*6+'deg';$('hm').style.rotate=m*6+'deg';$('hh').style.rotate=(d.getUTCHours()%12+m/60)*30+'deg';
