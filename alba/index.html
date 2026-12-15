@@ -278,6 +278,37 @@ if(G){gsap.timeline({defaults:{ease:'power4.out',duration:.9,clearProps:'opacity
  $('nav').addEventListener('click',()=>{if(P.view==='world')gsap.fromTo('#list .card',{opacity:0,y:24},{opacity:1,y:0,stagger:.07,duration:.5,clearProps:'all'})})}
 setInterval(tick,250);setInterval(cards,1000);setInterval(sync,6e5);
 document.onvisibilitychange=()=>{if(!document.hidden){sync();if(document.body.classList.contains('zen'))navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{})}};
+/* Ubicación exacta */
+const gb = document.createElement('button');
+gb.className = 'extra';
+gb.textContent = 'Usar mi ubicación';
+gb.title = 'Envía tus coordenadas a BigDataCloud para obtener la ciudad';
+gb.style.margin = '12px 6px';
+$('zone').after(document.createElement('br'), gb);
+
+const showCity = () => { if (P.city) $('place').textContent = 'Tu hora en ' + P.city; };
+showCity();
+
+gb.onclick = () => {
+  if (!navigator.geolocation) return (gb.textContent = 'No disponible');
+  gb.textContent = 'Buscando…';
+  navigator.geolocation.getCurrentPosition(async ({ coords }) => {
+    try {
+      const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${coords.latitude}&longitude=${coords.longitude}&localityLanguage=es`);
+      if (!r.ok) throw new Error();
+      const d = await r.json();
+      const city = d.city || d.locality;
+      if (!city) throw new Error();
+      P.city = [city, d.countryName].filter(Boolean).join(', ').replace(/[<>&]/g, '');
+      save();
+      showCity();
+      gb.textContent = 'Actualizar ubicación';
+    } catch {
+      gb.textContent = 'No se pudo, reintentar';
+    }
+  }, () => { gb.textContent = 'Permiso denegado o sin señal'; },
+  { enableHighAccuracy: true, timeout: 10000 });
+};
 </script>
 </body>
 </html>
