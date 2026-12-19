@@ -53,7 +53,7 @@ footer em{color:var(--a)}
 /* Alba v2 */
 body{padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}
 header{padding-bottom:20px;border-bottom:1px solid var(--l)}
-h1{font-size:1.9rem;letter-spacing:-.04em;line-height:1}h1::after{content:".";color:var(--a)}
+h1{font-size:1.9rem;letter-spacing:-.04em;line-height:1}h1{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:1px}h1::after{content:".";color:var(--a);order:1}h1 span{order:2;flex-basis:100%}
 h1 span{display:block;font:500 .65rem Inter,sans-serif;letter-spacing:.2em;margin-top:6px}
 header button{font-size:.85rem;border-radius:99px;background:none}
 nav.row{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:520px;margin:28px auto 36px;padding:5px;background:var(--s);border:1px solid var(--l);border-radius:99px}
@@ -88,6 +88,28 @@ footer{margin-top:56px;padding-top:28px;border-top:1px solid var(--l);font-size:
 .zoomed #time{flex-wrap:wrap}.zoomed .side{flex-basis:100%;flex-direction:row;justify-content:center;align-items:baseline;gap:10px;margin:8px 0 0}
 .dial{width:min(calc(min(280px,70vw)*var(--z,1)),100%,70vh)}
 #zoom{margin-bottom:20px;gap:8px}#zoom button{border-radius:99px;min-width:48px;min-height:44px}#zoom button:disabled{opacity:.35;cursor:default}
+/* Mini calendario */
+#cal{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:8;width:min(204px,calc(100vw - 28px));padding:10px 10px 8px;border-radius:24px;background:#16181de0;border:1px solid var(--l);box-shadow:inset 0 1px #f4f3ef14,0 30px 50px -25px #000;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:calIn .7s var(--e) both}
+@keyframes calIn{from{opacity:0;transform:translateY(20px) scale(.96)}}
+#cal header{display:flex;align-items:center;justify-content:space-between;border:0;padding:0 0 4px}
+#cal header button,#calbtn{border:0;background:none;color:var(--m);padding:0;min-height:32px;min-width:32px;border-radius:99px}
+#cal header button:hover{color:var(--a)}
+#calt{flex:1;font:500 .92rem "Space Grotesk",sans-serif;color:var(--t);cursor:pointer;background:none;border:0;min-height:32px}
+#cal .g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:.7rem}
+#cal .g span{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;color:#cfcec9}
+#cal .g .w{color:var(--m);font-size:.68rem}
+#cal .g .h{color:#6fb5a0;box-shadow:inset 0 0 0 1.5px #3d7a68;font-weight:600}
+#cal .g .t{background:var(--a);color:var(--bg);font-weight:600}
+#cal .g .t.h{box-shadow:none}
+#calh{font-size:.62rem;color:var(--m);margin-top:6px;min-height:1.2em}#calh b{color:#6fb5a0;font-weight:500}
+#calbtn{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:8;width:48px;height:48px;border-radius:50%;background:var(--s);border:1px solid var(--l);color:var(--t);font:600 .95rem "Space Grotesk",sans-serif;box-shadow:0 14px 30px -14px #000;animation:calIn .7s var(--e) both}
+#calbtn:hover{border-color:var(--a)}
+.zen #cal,.zen #calbtn{display:none}
+#cx{position:absolute;top:-9px;right:-9px;width:24px!important;height:24px;min-height:0!important;min-width:0!important;font-size:.6rem;background:var(--s)!important;border:1px solid var(--l)!important;color:var(--m)}
+#calt{font-size:.85rem!important;white-space:nowrap}
+@media(max-width:899px){#cal{position:static;width:min(340px,100%);margin:22px auto 0}#cx,#calbtn{display:none!important}#cal .g span{font-size:.9rem}}
+.bar{overflow:visible!important;position:relative}.bar b{border-radius:9px}
+#runner{position:absolute;bottom:calc(100% - 8px);left:0;margin-left:-16px;filter:drop-shadow(0 0 5px #e86f3a99);will-change:left}
 </style>
 </head>
 <body>
@@ -98,12 +120,13 @@ footer{margin-top:56px;padding-top:28px;border-top:1px solid var(--l);font-size:
 
 <section class="view stage" id="clock"><div class="panel">
 <div class="face"><div class="dial" id="dial" aria-hidden="true"><i id="hh"></i><i id="hm"></i><i id="hs"></i><b></b></div>
-<div id="digital"><p class="m" id="place"></p><div class="n big" id="time" role="timer"><span class="dg"></span><span class="dg"></span><span class="sep">:</span><span class="dg"></span><span class="dg"></span><span class="side"><span id="sec"></span><i id="ampm"></i></span></div><div class="bar" aria-hidden="true"><b id="prog"></b></div><p id="date"></p><span id="zone"></span></div></div>
+<div id="digital"><p class="m" id="place"></p><div class="n big" id="time" role="timer"><span class="dg"></span><span class="dg"></span><span class="sep">:</span><span class="dg"></span><span class="dg"></span><span class="side"><span id="sec"></span><i id="ampm"></i></span></div><div class="bar" aria-hidden="true"><b id="prog"></b><svg id="runner" viewBox="0 0 36 38" width="32" height="34" fill="none" stroke="#F4F3EF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path id="rfa" opacity=".55"/><path id="rfl" opacity=".55"/><path id="rto"/><path id="rnl"/><path id="rna"/><circle id="rhd" r="3.6"/></svg></div><p id="date"></p><span id="zone"></span></div></div>
 <div class="row" id="zoom"><button id="zout" aria-label="Reducir la hora">A−</button><span class="m" id="zv" aria-live="polite"></span><button id="zin" aria-label="Agrandar la hora">A+</button></div>
 <div class="row extra" id="modes"><button data-m="digital">Digital</button><button data-m="analog">Analógico</button><button data-m="hybrid">Híbrido</button></div>
 <p class="m extra" id="status" role="status"></p><button class="extra" id="sync">Sincronizar</button>
 </div></section>
 
+<aside id="cal" aria-label="Calendario del mes"><header><button id="cp" aria-label="Mes anterior">◀</button><button id="calt" title="Volver al mes actual"></button><button id="cn" aria-label="Mes siguiente">▶</button><button id="cx" aria-label="Ocultar calendario">✕</button></header><div class="g" id="calg"></div><p id="calh"></p></aside>
 <section class="view" id="world">
 <input id="q" type="search" placeholder="Buscar ciudad, país o UTC+2" aria-label="Buscar">
 <div class="row" id="res"></div>
@@ -124,6 +147,8 @@ footer{margin-top:56px;padding-top:28px;border-top:1px solid var(--l);font-size:
 </div></section>
 <footer>Alba, el pulso del tiempo en el ecosistema <em>ALMA</em></footer>
 </main>
+
+<button id="calbtn" aria-label="Mostrar calendario" hidden></button>
 <button id="exit">Salir</button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
@@ -254,13 +279,74 @@ function zoom(z){
 $('zin').onclick=()=>{const z=P.zoom,a=size();zoom(z+.2);if(size()<=a+1){zoom(z);$('zin').disabled=true;$('zv').textContent+=' (máx.)'}};
 $('zout').onclick=()=>zoom(P.zoom-.2);
 zoom(P.zoom||1);
-function loop(){
+/* Mini calendario: usa la misma fecha sincronizada que el reloj */
+function festivos(y){
+ const L=[],pad2=n=>('0'+n).slice(-2),key=dt=>dt.getUTCMonth()+1+'-'+dt.getUTCDate();
+ const add=(dt,n)=>L.push([key(dt),n]);
+ const fix=(m,d,n)=>add(new Date(Date.UTC(y,m-1,d)),n);
+ const mon=(dt,n)=>{const w=dt.getUTCDay();if(w!==1)dt=new Date(dt.getTime()+((8-w)%7)*864e5);add(dt,n)};
+ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;
+ const E=new Date(Date.UTC(y,mo-1,da)),off=n=>new Date(E.getTime()+n*864e5);
+ fix(1,1,'Año Nuevo');fix(5,1,'Día del Trabajo');fix(7,20,'Día de la Independencia');fix(8,7,'Batalla de Boyacá');fix(12,8,'Inmaculada Concepción');fix(12,25,'Navidad');
+ mon(new Date(Date.UTC(y,0,6)),'Reyes Magos');mon(new Date(Date.UTC(y,2,19)),'San José');mon(new Date(Date.UTC(y,5,29)),'San Pedro y San Pablo');mon(new Date(Date.UTC(y,7,15)),'Asunción de la Virgen');mon(new Date(Date.UTC(y,9,12)),'Día de la Raza');mon(new Date(Date.UTC(y,10,1)),'Todos los Santos');mon(new Date(Date.UTC(y,10,11)),'Independencia de Cartagena');
+ add(off(-3),'Jueves Santo');add(off(-2),'Viernes Santo');mon(off(39),'Ascensión del Señor');mon(off(60),'Corpus Christi');mon(off(68),'Sagrado Corazón');
+ return Object.fromEntries(L);
+}
+const cal={y:0,m:0,key:'',cache:{}};
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function calDraw(t){
+ const H=cal.cache[cal.y]||(cal.cache[cal.y]=festivos(cal.y));
+ const first=(new Date(Date.UTC(cal.y,cal.m,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(cal.y,cal.m+1,0)).getUTCDate();
+ $('calt').textContent=MESES[cal.m][0].toUpperCase()+MESES[cal.m].slice(1)+' '+cal.y;
+ let h='L M X J V S D'.split(' ').map(x=>`<span class="w">${x}</span>`).join('')+'<span></span>'.repeat(first),names=[];
+ for(let d=1;d<=n;d++){
+  const fest=H[cal.m+1+'-'+d],isT=t.y===cal.y&&t.m===cal.m&&t.d===d;
+  if(fest)names.push(`<b>${d}</b> ${fest}`);
+  h+=`<span class="${(isT?'t ':'')+(fest?'h':'')}"${fest?` title="${fest}" aria-label="${d}, festivo: ${fest}"`:''}${isT?' aria-current="date"':''}>${d}</span>`;
+ }
+ $('calg').innerHTML=h;$('calh').innerHTML=names.join(' · ')||'Sin festivos este mes';
+}
+function calTick(){
+ const d=wall(local),t={y:d.getUTCFullYear(),m:d.getUTCMonth(),d:d.getUTCDate()},k=t.y+'-'+t.m+'-'+t.d;
+ if(k!==cal.key){const jump=!cal.key||(cal.y===+cal.key.split('-')[0]&&cal.m===+cal.key.split('-')[1]);cal.key=k;cal.t=t;if(jump){cal.y=t.y;cal.m=t.m}calDraw(t)}
+}
+const move=n=>{cal.m+=n;if(cal.m<0){cal.m=11;cal.y--}if(cal.m>11){cal.m=0;cal.y++}calDraw(cal.t)};
+$('cp').onclick=()=>move(-1);$('cn').onclick=()=>move(1);
+$('calt').onclick=()=>{cal.y=cal.t.y;cal.m=cal.t.m;calDraw(cal.t)};
+const phone=matchMedia('(max-width:899px)');
+function calShow(open){
+ if(phone.matches)open=true;else{P.cal=open;save()}
+$('cal').hidden=!open||P.view!=='clock';$('calbtn').hidden=open||P.view!=='clock'||phone.matches;
+ $('calbtn').textContent=cal.t?cal.t.d:'';
+}
+$('cx').onclick=()=>calShow(false);$('calbtn').onclick=()=>calShow(true);
+const _show=show;show=v=>{_show(v);calShow(P.cal)};
+if(P.cal===undefined)P.cal=true;
+phone.onchange=()=>calShow(P.cal);
+/* Stickman corredor: esqueleto con codos y rodillas, ciclo de 0,55 s */
+const RN={els:null};
+function runnerPose(t,still){
+ const E=RN.els||(RN.els={fa:$('rfa'),fl:$('rfl'),to:$('rto'),nl:$('rnl'),na:$('rna'),hd:$('rhd')});
+ const ph=still?1.1:t*2*Math.PI/.55,R=Math.PI/180,lean=18*R;
+ const P=(x,y,a,l)=>[x+l*Math.sin(a*R),y+l*Math.cos(a*R)],d=(...p)=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+ const hip=[17,18.2-(still?0:1.7*Math.abs(Math.sin(ph)))];
+ const neck=[hip[0]+9.5*Math.sin(lean),hip[1]-9.5*Math.cos(lean)],sh=[hip[0]+7.4*Math.sin(lean),hip[1]-7.4*Math.cos(lean)];
+ const leg=p=>{const T=10+44*Math.sin(p),K=20+82*Math.pow(Math.max(0,Math.cos(p-.2)),1.3),kn=P(hip[0],hip[1],T,8.3);return d(hip,kn,P(kn[0],kn[1],T-K,8.3))};
+ const arm=p=>{const U=-38*Math.sin(p),F=U+62+22*Math.sin(p),el=P(sh[0],sh[1],U,5.4);return d(sh,el,P(el[0],el[1],F,5.2))};
+ E.nl.setAttribute('d',leg(ph));E.fl.setAttribute('d',leg(ph+Math.PI));
+ E.na.setAttribute('d',arm(ph));E.fa.setAttribute('d',arm(ph+Math.PI));
+ E.to.setAttribute('d',d(hip,neck));
+ E.hd.setAttribute('cx',(neck[0]+3.6*Math.sin(lean)+.6).toFixed(1));E.hd.setAttribute('cy',(neck[1]-3.6*Math.cos(lean)-.2).toFixed(1));
+}
+
+function loop(){calTick();
  const d=wall(local),s=d.getUTCSeconds()+(calm.matches?0:d.getUTCMilliseconds()/1000),m=d.getUTCMinutes()+s/60;
  $('hs').style.rotate=s*6+'deg';$('hm').style.rotate=m*6+'deg';$('hh').style.rotate=(d.getUTCHours()%12+m/60)*30+'deg';
  const digits=hm(d).replace(':','').padStart(4,' ');
  all('.dg').forEach((el,i)=>{const v=digits[i].trim();if(el._v!==v){const first=el._v===undefined;el._v=el.textContent=v;el.hidden=!v;if(G&&!first)gsap.fromTo(el,{yPercent:35,opacity:0},{yPercent:0,opacity:1,duration:.55,ease:'power3.out',overwrite:true})}});
  set($('sec'),pad(d.getUTCSeconds()));set($('ampm'),ap(d).trim());
  $('prog').style.transform=`scaleX(${s/60})`;
+ const run=$('runner');run.style.left=s/60*100+'%';run.style.opacity=Math.min(1,s*2,(60-s)*2);runnerPose(performance.now()/1000,calm.matches);
  set($('zone'),local.replace(/_/g,' ')+' · '+utcs(local));
  set($('date'),fmt('d',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d));
  set($('ct'),dur(el()));
@@ -269,7 +355,7 @@ function loop(){
  requestAnimationFrame(loop);
 }
 $('place').textContent='Tu hora en '+(C[local]?.n||local.split('/').pop().replace(/_/g,' '));
-show(P.view);prefs();cards();loop();sync();
+calTick();show(P.view);prefs();cards();loop();sync();
 if(G){gsap.timeline({defaults:{ease:'power4.out',duration:.9,clearProps:'opacity,transform'}})
  .from('header',{y:-24,opacity:0})
  .from('#nav',{y:16,opacity:0},'-=.65')
@@ -278,37 +364,6 @@ if(G){gsap.timeline({defaults:{ease:'power4.out',duration:.9,clearProps:'opacity
  $('nav').addEventListener('click',()=>{if(P.view==='world')gsap.fromTo('#list .card',{opacity:0,y:24},{opacity:1,y:0,stagger:.07,duration:.5,clearProps:'all'})})}
 setInterval(tick,250);setInterval(cards,1000);setInterval(sync,6e5);
 document.onvisibilitychange=()=>{if(!document.hidden){sync();if(document.body.classList.contains('zen'))navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{})}};
-/* Ubicación exacta */
-const gb = document.createElement('button');
-gb.className = 'extra';
-gb.textContent = 'Usar mi ubicación';
-gb.title = 'Envía tus coordenadas a BigDataCloud para obtener la ciudad';
-gb.style.margin = '12px 6px';
-$('zone').after(document.createElement('br'), gb);
-
-const showCity = () => { if (P.city) $('place').textContent = 'Tu hora en ' + P.city; };
-showCity();
-
-gb.onclick = () => {
-  if (!navigator.geolocation) return (gb.textContent = 'No disponible');
-  gb.textContent = 'Buscando…';
-  navigator.geolocation.getCurrentPosition(async ({ coords }) => {
-    try {
-      const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${coords.latitude}&longitude=${coords.longitude}&localityLanguage=es`);
-      if (!r.ok) throw new Error();
-      const d = await r.json();
-      const city = d.city || d.locality;
-      if (!city) throw new Error();
-      P.city = [city, d.countryName].filter(Boolean).join(', ').replace(/[<>&]/g, '');
-      save();
-      showCity();
-      gb.textContent = 'Actualizar ubicación';
-    } catch {
-      gb.textContent = 'No se pudo, reintentar';
-    }
-  }, () => { gb.textContent = 'Permiso denegado o sin señal'; },
-  { enableHighAccuracy: true, timeout: 10000 });
-};
 </script>
 </body>
 </html>
